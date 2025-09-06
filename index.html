@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频去水印下载</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 密码验证页面 -->
+    <div id="password-container" class="container">
+        <div class="card">
+            <h1>视频去水印下载</h1>
+            <div class="form-group">
+                <label for="password">请输入访问密码</label>
+                <input type="password" id="password" placeholder="请输入密码">
+                <button id="verify-btn" class="btn primary-btn">验证</button>
+            </div>
+            <div id="password-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="main-container" class="container hidden">
+        <div class="card">
+            <h1>视频去水印下载</h1>
+            <div class="form-group">
+                <label for="video-url">请粘贴分享链接</label>
+                <textarea id="video-url" placeholder="粘贴分享链接，例如：https://v.douyin.com/ZOqdo9qsYuY/"></textarea>
+                <button id="parse-btn" class="btn primary-btn">开始解析</button>
+            </div>
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在解析中，请稍候...</p>
+            </div>
+            <div id="error-message" class="error-message hidden"></div>
+            
+            <!-- 解析结果 -->
+            <div id="result-container" class="hidden">
+                <div class="result-item">
+                    <h2>视频标题</h2>
+                    <p id="video-title"></p>
+                </div>
+                
+                <div class="result-item">
+                    <h2>视频封面</h2>
+                    <div class="preview-container">
+                        <img id="cover-preview" src="" alt="视频封面">
+                        <button id="download-cover" class="btn secondary-btn">下载封面</button>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <h2>视频预览</h2>
+                    <div class="preview-container">
+                        <video id="video-preview" controls>
+                            您的浏览器不支持视频播放
+                        </video>
+                        <button id="download-video" class="btn primary-btn">下载视频</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
